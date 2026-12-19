@@ -437,7 +437,7 @@
   window.setInterval(tick, 1000);
 
   /* ---------- 编码下拉框 ---------- */
-  ['#t2b-enc', '#b2t-enc'].forEach(function (sel) {
+  ['#t2b-enc', '#b2t-enc', '#mj-real', '#mj-wrong'].forEach(function (sel) {
     var el = $(sel);
     ENCS.forEach(function (e) {
       if (!supported[e.key]) return;
@@ -448,6 +448,8 @@
   });
   $('#t2b-enc').value = 'gbk';
   $('#b2t-enc').value = 'gbk';
+  $('#mj-real').value = 'utf-8';
+  $('#mj-wrong').value = 'gbk';
   (function () {
     var el = $('#cae-shift');
     for (var i = 1; i <= 25; i++) {
@@ -653,6 +655,113 @@
     status('已开始下载 converted.bin', bytes.length + ' 字节');
   }
 
+  /* ============================================================
+     面板 0：乱码还原 —— 同一串字节，换一种编码去看
+     ============================================================ */
+  function mjEncode(text, key) {
+    var def = ENC_BY_KEY[key];
+    var out = [], lost = 0, bad = [], amb = 0;
+    Array.from(text).forEach(function (ch) {
+      if (ch === '\uFFFD') { lost++; return; }
+      var b = encodeChar(ch, key);
+      if (!b) { bad.push(ch); return; }
+      if (def && def.kind === 'map') {
+        var list = getMap(def.label).get(ch);
+        if (list && list.length > 1) amb++;
+      }
+      for (var i = 0; i < b.length; i++) out.push(b[i]);
+    });
+    return { bytes: new Uint8Array(out), lost: lost, bad: bad, amb: amb };
+  }
+
+  function mjNames() {
+    return { real: ENC_BY_KEY[$('#mj-real').value].name, wrong: ENC_BY_KEY[$('#mj-wrong').value].name };
+  }
+
+  function mjWarn(html, r, text) {
+    if (r) {
+      if (r.lost) html += ' · <span class="err">' + r.lost + ' 个替换符 \uFFFD（U+FFFD）不是真实数据，无法写回</span>';
+      if (r.bad.length) html += ' · <span class="err">' + r.bad.length + ' 个字符在所选编码里没有对应字节：' + esc(r.bad.slice(0, 12).join(' ')) + (r.bad.length > 12 ? ' …' : '') + '</span>';
+      if (r.amb) html += ' · ' + r.amb + ' 个字符有多种字节写法，已取最常见的一种';
+    }
+    if (text) {
+      var ff = (text.match(/\uFFFD/g) || []).length;
+      if (ff) html += ' · <span class="err">结果里有 ' + ff + ' 处 \uFFFD，说明字节不是这种编码，或数据被截断</span>';
+    }
+    return html;
+  }
+
+  function mjRender(bytes) {
+    var real = $('#mj-real').value, wrong = $('#mj-wrong').value;
+    var badText = decodeBytes(bytes, wrong), goodText = decodeBytes(bytes, real);
+    $('#mj-bad').value = badText;
+    $('#mj-good').value = goodText;
+    $('#mj-bytes').value = fmtBytes(bytes, 'hex');
+    return { badText: badText, goodText: goodText };
+  }
+
+  function mjFromBytes() {
+    var raw = $('#mj-bytes').value;
+    if (!raw.trim()) { $('#mj-bad').value = ''; $('#mj-good').value = ''; $('#mj-info').textContent = '（空）'; return; }
+    var bytes;
+    try { bytes = parseBytes(raw, 'hex'); }
+    catch (err) { $('#mj-info').innerHTML = '<span class="err">字节解析失败：' + esc(err.message) + '</span>'; return; }
+    var r = mjRender(bytes), n = mjNames();
+    var html = bytes.length + ' 字节 · 左边按「' + esc(n.wrong) + '」读 · 右边按「' + esc(n.real) + '」读';
+    if (r.badText === r.goodText) html += ' · 两边一样（纯 ASCII，或两种编码读出来相同）';
+    html = mjWarn(html, null, r.goodText);
+    var ffBad = (r.badText.match(/\uFFFD/g) || []).length;
+    if (ffBad) html += ' · 左边有 ' + ffBad + ' 处 \uFFFD';
+    if (/锟斤拷/.test(r.badText)) html += ' · <span class="err">出现"锟斤拷"：这是 U+FFFD 的字节被反复转码，原始数据已经丢了，还原不出来</span>';
+    $('#mj-info').innerHTML = html;
+    stats.conv++;
+    $('#kv-conv').textContent = stats.conv + ' 次';
+    status('按字节重算两边', bytes.length + ' 字节');
+  }
+
+  function mjFix() {
+    var text = $('#mj-bad').value;
+    if (!text) { $('#mj-good').value = ''; $('#mj-bytes').value = ''; $('#mj-info').textContent = '（空）'; return; }
+    var wrong = $('#mj-wrong').value, real = $('#mj-real').value;
+    var r = mjEncode(text, wrong);
+    var good = decodeBytes(r.bytes, real);
+    $('#mj-bytes').value = fmtBytes(r.bytes, 'hex');
+    $('#mj-good').value = good;
+    var n = mjNames();
+    var html = '乱码按「' + esc(n.wrong) + '」写回 ' + r.bytes.length + ' 字节，再按「' + esc(n.real) + '」读';
+    html = mjWarn(html, r, good);
+    if (/锟斤拷/.test(text)) html += ' · <span class="err">"锟斤拷"是 U+FFFD 的字节被反复转码的结果，原始数据已经丢了，还原不出来</span>';
+    $('#mj-info').innerHTML = html;
+    stats.conv++;
+    $('#kv-conv').textContent = stats.conv + ' 次';
+    status('乱码 → 正常文字', r.bytes.length + ' 字节');
+  }
+
+  function mjBreak() {
+    var text = $('#mj-good').value;
+    if (!text) { $('#mj-bad').value = ''; $('#mj-bytes').value = ''; $('#mj-info').textContent = '（空）'; return; }
+    var real = $('#mj-real').value, wrong = $('#mj-wrong').value;
+    var r = mjEncode(text, real);
+    var bad = decodeBytes(r.bytes, wrong);
+    $('#mj-bytes').value = fmtBytes(r.bytes, 'hex');
+    $('#mj-bad').value = bad;
+    var n = mjNames();
+    var html = '正常文字按「' + esc(n.real) + '」写成 ' + r.bytes.length + ' 字节，再按「' + esc(n.wrong) + '」读就成了乱码';
+    html = mjWarn(html, r, null);
+    var ff = (bad.match(/\uFFFD/g) || []).length;
+    if (ff) html += ' · 乱码里有 ' + ff + ' 处 \uFFFD（这种编码读不出这些字节）';
+    $('#mj-info').innerHTML = html;
+    stats.conv++;
+    $('#kv-conv').textContent = stats.conv + ' 次';
+    status('正常文字 → 乱码', r.bytes.length + ' 字节');
+  }
+
+  function mjRefresh() {
+    if ($('#mj-bytes').value.trim()) mjFromBytes();
+    else if ($('#mj-good').value) mjBreak();
+    else mjFix();
+  }
+
   /* ---------- 动作分发 ---------- */
   var ACTIONS = {
     't2b': runT2B,
@@ -676,6 +785,9 @@
       $('#t2b-in').value = b; $('#b2t-in').value = a;
       runT2B(); runB2T();
     },
+    'mj-fix': mjFix,
+    'mj-break': mjBreak,
+    'mj-bytes': mjFromBytes,
     'cp': runCP,
     'cp-sample': function () { $('#cp-in').value = '中文Aあ한😀🦄'; runCP(); },
     'pw': runPW,
@@ -712,7 +824,7 @@
       $$('textarea, input[type=text]').forEach(function (el) { el.value = ''; });
       $('#cp-body').innerHTML = ''; $('#base-body').innerHTML = '';
       $('#pw-bar').style.width = '0%'; $('#pw-ent').textContent = '0 bit';
-      $('#t2b-info').textContent = '（空）'; $('#b2t-info').textContent = '（空）';
+      $('#t2b-info').textContent = '（空）'; $('#b2t-info').textContent = '（空）'; $('#mj-info').textContent = '（空）';
       lastBytes = null;
       status('已清空', '0 字节');
     },
@@ -752,6 +864,24 @@
     if (actBtn) { closeMenus(); var fn = ACTIONS[actBtn.dataset.act]; if (fn) fn(); return; }
     var copyBtn = e.target.closest('[data-copy]');
     if (copyBtn) { var el = document.getElementById(copyBtn.dataset.copy); if (el) copyText(el.value); return; }
+    var mjBtn = e.target.closest('[data-mj]');
+    if (mjBtn) {
+      var pair = mjBtn.dataset.mj.split('|');
+      $('#mj-real').value = pair[0];
+      $('#mj-wrong').value = pair[1];
+      mjRefresh();
+      return;
+    }
+    var mjDemo = e.target.closest('[data-mj-demo]');
+    if (mjDemo) {
+      var dk = mjDemo.dataset.mjDemo;
+      $('#mj-real').value = 'utf-8';
+      $('#mj-wrong').value = 'gbk';
+      if (dk === 'bad') { $('#mj-bad').value = '浣'浣犲ソ锛屼笘鐣岋紒'; mjFix(); }
+      else if (dk === 'uni') { $('#mj-good').value = '中文 ABC 🦄'; mjBreak(); }
+      else if (dk === 'kunkun') { $('#mj-bad').value = '锟斤拷'; mjFix(); }
+      return;
+    }
     var sample = e.target.closest('[data-sample]');
     if (sample) {
       var s = sample.dataset.sample, enc = 'gbk';
@@ -786,6 +916,11 @@
     $(id).addEventListener('change', runB2T);
   });
   $('#cp-in').addEventListener('input', runCP);
+  $('#mj-bad').addEventListener('input', mjFix);
+  $('#mj-good').addEventListener('input', mjBreak);
+  $('#mj-bytes').addEventListener('input', mjFromBytes);
+  $('#mj-real').addEventListener('change', mjRefresh);
+  $('#mj-wrong').addEventListener('change', mjRefresh);
   $('#hash-in').addEventListener('input', runHash);
   $('#base-in').addEventListener('input', runBase);
   $('#base-src').addEventListener('change', runBase);
@@ -800,6 +935,7 @@
   })();
 
   /* ---------- 初始示例 ---------- */
+  $('#mj-bad').value = '浣犲ソ锛屼笘鐣岋紒';
   $('#t2b-in').value = '中文 ABC 🦄';
   $('#b2t-in').value = 'D6 D0 CE C4 20 41 42 43';
   $('#cp-in').value = '中文Aあ한😀🦄';
@@ -809,6 +945,7 @@
   runPW();
   runCP();
   runBase();
+  mjFix();
 
   /* 控制台接口 */
   window.Converter = {
