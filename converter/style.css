@@ -1,0 +1,155 @@
+/* ============================================================
+   千禧年 Windows 98 风格：灰面板 + 2px 立体斜边 + 藏青标题栏
+   ============================================================ */
+:root{
+  --face:#C0C0C0; --hi:#FFFFFF; --lt:#DFDFDF; --sh:#808080; --dk:#000000;
+  --desk:#008080; --navy:#000080; --blue:#1084D0; --sel:#000080;
+  --ui:"SimSun","宋体","NSimSun",Tahoma,"MS Sans Serif","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  --pix:"VT323","Courier New",monospace;
+  --cap:"Silkscreen","Courier New",monospace;
+  --bevel-out:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf;
+  --bevel-in:inset -1px -1px 0 #fff,inset 1px 1px 0 #808080,inset -2px -2px 0 #dfdfdf,inset 2px 2px 0 #000;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--desk);color:#000;font-family:var(--ui);font-size:12px;line-height:1.5;-webkit-text-size-adjust:100%;text-rendering:optimizeSpeed}
+button,input,select,textarea{font:inherit;color:inherit}
+svg{display:block}
+
+/* ---------- 滚动条 ---------- */
+*{scrollbar-color:#C0C0C0 #DFDFDF}
+::-webkit-scrollbar{width:16px;height:16px}
+::-webkit-scrollbar-track{background:#DFDFDF;background-image:repeating-conic-gradient(#fff 0% 25%,#C0C0C0 0% 50%);background-size:2px 2px}
+::-webkit-scrollbar-thumb{background:var(--face);box-shadow:var(--bevel-out)}
+::-webkit-scrollbar-corner{background:var(--face)}
+
+/* ---------- 屏幕骨架 ---------- */
+#screen{display:flex;flex-direction:column;height:100vh;min-height:520px}
+#topbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;height:26px;padding:0 8px;background:var(--face);box-shadow:var(--bevel-out)}
+#topbar .tb-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#topbar .tb-title b{font-family:var(--cap);font-weight:700;letter-spacing:.04em;margin-right:6px}
+#clock{flex:none;font-family:var(--pix);font-size:18px;line-height:1;padding:2px 8px;background:#000;color:#33FF66;box-shadow:var(--bevel-in);letter-spacing:.06em}
+
+#desk{position:relative;flex:1;min-height:0;display:flex;gap:8px;padding:8px}
+#icons{flex:none;width:76px;display:flex;flex-direction:column;gap:4px}
+.icon{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;background:none;border:0;color:#fff;cursor:default}
+.icon span{font-size:12px;line-height:1.25;padding:1px 3px;text-shadow:1px 1px 0 #000}
+.icon.is-sel span{background:var(--sel);text-shadow:none;outline:1px dotted #fff}
+.icon:active svg{transform:translate(1px,1px)}
+
+#work{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
+#side{flex:none;width:262px;display:flex;flex-direction:column;gap:8px;min-height:0}
+
+/* ---------- 窗口 ---------- */
+.window{background:var(--face);padding:3px;box-shadow:var(--bevel-out);display:flex;flex-direction:column;min-height:0}
+#win{flex:1;min-height:0}
+.window.is-min{display:none}
+.titlebar{flex:none;display:flex;align-items:center;gap:6px;height:22px;padding:2px 3px 2px 4px;background:linear-gradient(90deg,#000080,#1084D0);color:#fff}
+.titlebar .tb-text{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-btns{display:flex;gap:2px}
+.tbtn{width:16px;height:14px;padding:0;display:grid;place-items:center;background:var(--face);border:0;box-shadow:var(--bevel-out);cursor:default}
+.tbtn:active{box-shadow:var(--bevel-in)}
+.window:not(.is-active) .titlebar{background:linear-gradient(90deg,#808080,#B5B5B5)}
+
+/* ---------- 菜单栏 ---------- */
+.menubar{flex:none;display:flex;gap:2px;padding:2px 2px 0}
+.menu{position:relative}
+.menu>button{background:none;border:0;padding:3px 8px;cursor:default}
+.menu>button:hover,.menu.is-open>button{background:var(--sel);color:#fff}
+.menu ul{position:absolute;top:100%;left:0;z-index:30;display:none;min-width:160px;margin:0;padding:2px;list-style:none;background:var(--face);box-shadow:var(--bevel-out),3px 3px 0 rgba(0,0,0,.35)}
+.menu.is-open ul{display:block}
+.menu li{padding:4px 18px;white-space:nowrap;cursor:default}
+.menu li:hover{background:var(--sel);color:#fff}
+.menu li.sep{height:2px;padding:0;margin:3px 2px;background:var(--sh);box-shadow:0 1px 0 #fff}
+
+/* ---------- 标签页 ---------- */
+.tabs{flex:none;display:flex;flex-wrap:wrap;gap:2px;padding:6px 2px 0;position:relative;z-index:2}
+.tab{background:var(--face);border:1px solid #000;border-bottom:none;border-radius:3px 3px 0 0;padding:4px 12px;box-shadow:inset 1px 1px 0 #fff,inset -1px 0 0 #808080;cursor:default}
+.tab.is-on{padding-bottom:6px;margin-bottom:-1px}
+.panel{flex:1;min-height:0;overflow:auto;border:1px solid #000;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #808080;padding:10px;background:var(--face)}
+.pane{display:none}
+.pane.is-on{display:block}
+
+/* ---------- 控件 ---------- */
+.btn{background:var(--face);border:0;padding:4px 12px;min-width:64px;box-shadow:var(--bevel-out);cursor:default}
+.btn:active{box-shadow:var(--bevel-in);transform:translate(1px,1px)}
+.btn:focus-visible,.tab:focus-visible,.icon:focus-visible{outline:1px dotted #000;outline-offset:-4px}
+.btn.is-def{box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #000,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf,inset 0 0 0 1px #000}
+.field{width:100%;background:#fff;border:0;padding:4px 6px;box-shadow:var(--bevel-in);outline:none}
+textarea.field{resize:vertical;min-height:76px;line-height:1.45}
+textarea.mono,input.mono{font-family:var(--pix);font-size:17px;letter-spacing:.03em}
+select.field{background:var(--face);box-shadow:var(--bevel-out);padding:3px 4px}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:13px;height:13px;margin:0 4px 0 0;background:#fff;box-shadow:var(--bevel-in);position:relative;vertical-align:-2px;cursor:default}
+input[type=checkbox]:checked::after{content:"";position:absolute;left:3px;top:0;width:4px;height:8px;border:solid #000;border-width:0 2px 2px 0;transform:rotate(45deg)}
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+fieldset{border:1px solid var(--sh);box-shadow:1px 1px 0 #fff;padding:10px;margin:0 0 10px;min-width:0}
+legend{padding:0 5px;background:var(--face)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.row select.field{width:auto;flex:1 1 120px;min-width:110px}
+.row select.field.grow{flex:1 1 200px}
+.row label{display:inline-flex;align-items:center;white-space:nowrap}
+.grow{flex:1;min-width:120px}
+.hint{color:#404040;font-size:12px}
+.dim{color:#808080}
+.ok{color:#006400}
+.err{color:#8B0000}
+.mono{font-family:var(--pix);font-size:17px;letter-spacing:.03em}
+.caps{font-family:var(--cap);letter-spacing:.06em}
+
+/* ---------- 进度条（方块） ---------- */
+.pbar{height:18px;padding:3px;background:#fff;box-shadow:var(--bevel-in)}
+.pbar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#000080 0 9px,transparent 9px 11px);background-size:auto 100%}
+
+/* ---------- 表格 ---------- */
+.tblwrap{overflow:auto;max-height:420px;background:#fff;box-shadow:var(--bevel-in)}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--sh);padding:3px 7px;text-align:left;white-space:nowrap}
+th{background:var(--face);position:sticky;top:0;z-index:1;font-weight:400}
+td{font-family:var(--pix);font-size:17px;letter-spacing:.03em}
+td.ch{font-family:var(--ui);font-size:15px;text-align:center;background:#fff}
+tr:hover td{background:#E8E8FF}
+
+/* ---------- 桌面小窗 / 任务栏 ---------- */
+#side .window{flex:none}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:0}
+.kv dt{color:#404040}
+.kv dd{margin:0;font-family:var(--pix);font-size:16px}
+#taskbar{position:relative;flex:none;display:flex;align-items:center;gap:4px;height:30px;padding:2px 4px;background:var(--face);box-shadow:var(--bevel-out)}
+#startbtn{display:flex;align-items:center;gap:5px;padding:3px 8px;font-weight:700}
+#startbtn .flag{width:14px;height:14px;background:conic-gradient(#E03C31 0 25%,#3C9E3C 0 50%,#3C6FE0 0 75%,#F2C200 0);box-shadow:0 0 0 1px #000}
+#tasks{display:flex;gap:4px;min-width:0;overflow:hidden}
+.task{padding:4px 10px;min-width:110px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task.is-on{box-shadow:var(--bevel-in);background:#DFDFDF;font-weight:700}
+#tray{margin-left:auto;display:flex;align-items:center;gap:8px;padding:3px 8px;box-shadow:var(--bevel-in);font-family:var(--cap);font-size:10px;white-space:nowrap}
+
+/* ---------- 开始菜单 ---------- */
+#startmenu{position:absolute;left:4px;bottom:32px;z-index:40;display:none;padding:3px;background:var(--face);box-shadow:var(--bevel-out),3px 3px 0 rgba(0,0,0,.35)}
+#startmenu.is-open{display:flex}
+.sm-banner{writing-mode:vertical-rl;padding:10px 5px;background:linear-gradient(180deg,#000080,#1084d0);color:#fff;font-family:var(--cap);font-size:11px;letter-spacing:.12em}
+.sm-list{margin:0;padding:2px;list-style:none;min-width:180px}
+.sm-list li{display:flex;align-items:center;gap:8px;padding:5px 14px;cursor:default}
+.sm-list li:hover{background:var(--sel);color:#fff}
+.sm-list li.sep{height:2px;padding:0;margin:3px 2px;background:var(--sh);box-shadow:0 1px 0 #fff}
+
+/* ---------- 关机画面 ---------- */
+#shutdown{position:fixed;inset:0;z-index:99;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:#000;text-align:center;cursor:pointer}
+#shutdown.is-open{display:flex}
+#shutdown h2{margin:0;font-family:var(--pix);font-weight:400;font-size:clamp(22px,5vw,46px);color:#FF8C00;letter-spacing:.05em}
+#shutdown p{margin:0;color:#C0C0C0}
+
+/* ---------- 窄屏：单栏 ---------- */
+@media (max-width:1180px){#side{display:none}}
+@media (max-width:900px){
+  #screen{height:auto;min-height:100vh}
+  #desk{flex-direction:column;padding:6px;gap:6px}
+  #icons{flex-direction:row;flex-wrap:wrap;width:auto}
+  .icon{width:68px}
+  .panel{overflow:visible}
+  .cols{grid-template-columns:1fr !important}
+  .titlebar .tb-text{font-size:12px}
+  #taskbar{position:sticky;bottom:0;z-index:35}
+  #tray{display:none}
+}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
