@@ -509,7 +509,11 @@
     lastBytes = r.bytes;
     $('#t2b-out').value = fmtBytes(r.bytes, fmt);
     var msg = r.bytes.length + ' 字节 · ' + Array.from(str).length + ' 个字符 · ' + (Date.now() - t0) + ' ms';
-    if (r.bad.length) msg += ' · <span class="err">无法转换 ' + r.bad.length + ' 个：' + esc(r.bad.slice(0, 24).join(' ')) + (r.bad.length > 24 ? ' …' : '') + '</span>';
+    if (r.bad.length) {
+      var astral = r.bad.filter(function (c) { return c.codePointAt(0) > 0xFFFF; }).length;
+      msg += ' · <span class="err">无法转换 ' + r.bad.length + ' 个：' + esc(r.bad.slice(0, 24).join(' ')) + (r.bad.length > 24 ? ' …' : '') + '</span>';
+      if (astral) msg += ' · 其中 ' + astral + ' 个是代理对字符（超出 BMP，GBK / GB2312 本身没有这些字，需要 GB18030 四字节或 UTF-8）';
+    }
     info.innerHTML = msg;
     stats.conv++;
     $('#kv-conv').textContent = stats.conv + ' 次';
@@ -543,7 +547,8 @@
     };
     var shown = (cp < 0x20 || cp === 0x7F) ? '<span class="dim">控制符</span>' : esc(ch);
     return '<tr><td class="ch">' + shown + '</td><td>U+' + cp.toString(16).toUpperCase().padStart(4, '0') + '</td>' +
-      '<td>' + cell('utf-8') + '</td><td>' + cell('utf-16le') + '</td><td>' + cell('gbk') + '</td><td>' + cell('gb18030') + '</td>' +
+      '<td>' + cell('utf-8') + '</td><td>' + cell('utf-16le') +
+      (cp > 0xFFFF ? ' <span class="dim">代理对</span>' : '') + '</td><td>' + cell('gbk') + '</td><td>' + cell('gb18030') + '</td>' +
       '<td>' + cell('big5') + '</td><td>' + cell('shift_jis') + '</td><td>' + cell('euc-kr') + '</td>' +
       '<td>&#38;#x' + cp.toString(16).toUpperCase() + ';</td></tr>';
   }
@@ -672,7 +677,7 @@
       runT2B(); runB2T();
     },
     'cp': runCP,
-    'cp-sample': function () { $('#cp-in').value = '中文Aあ한😀'; runCP(); },
+    'cp-sample': function () { $('#cp-in').value = '中文Aあ한😀🦄'; runCP(); },
     'pw': runPW,
     'hash': runHash,
     'cae-enc': function () { setOut('#cae-out', caesar($('#cae-in').value, parseInt($('#cae-shift').value, 10)), '凯撒加密完成'); },
@@ -795,9 +800,9 @@
   })();
 
   /* ---------- 初始示例 ---------- */
-  $('#t2b-in').value = '中文 ABC';
+  $('#t2b-in').value = '中文 ABC 🦄';
   $('#b2t-in').value = 'D6 D0 CE C4 20 41 42 43';
-  $('#cp-in').value = '中文Aあ한😀';
+  $('#cp-in').value = '中文Aあ한😀🦄';
   $('#base-in').value = '255';
   runT2B();
   runB2T();
