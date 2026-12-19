@@ -8,87 +8,19 @@
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap">
 <link rel="stylesheet" href="style.css">
-
 <noscript><style>.pane{display:block}.panel{overflow:visible}#screen{height:auto}</style></noscript>
 </head>
 <body>
 
 <div id="screen">
 
-  <!-- ===== 顶栏：右上角是时间 ===== -->
+  <!-- 顶栏：右上角是时间 -->
   <div id="topbar">
-    <span class="tb-title"><b>CONVERTER 2000</b>编码转换器 · Unicode ⇄ GBK / GB18030 / Big5 / Shift_JIS</span>
+    <span class="tb-title"><b>CONVERTER 2000</b>编码转换器</span>
     <span id="clock" title="本机时间">----/--/-- --:--:--</span>
   </div>
 
-  <!-- ===== 桌面 ===== -->
   <div id="desk">
-
-    <!-- 桌面图标 -->
-    <div id="icons">
-      <button class="icon is-sel" data-tab="moji" type="button">
-        <svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
-          <rect x="1" y="2" width="14" height="12" fill="#000"/><rect x="2" y="3" width="12" height="10" fill="#fff"/>
-          <rect x="3" y="5" width="2" height="2" fill="#000080"/><rect x="6" y="5" width="2" height="2" fill="#008080"/>
-          <rect x="9" y="5" width="2" height="2" fill="#000080"/><rect x="12" y="5" width="1" height="2" fill="#808080"/>
-          <rect x="3" y="8" width="10" height="1" fill="#808080"/>
-          <rect x="3" y="10" width="7" height="1" fill="#808080"/>
-        </svg>
-        <span>乱码还原</span>
-      </button>
-      <button class="icon" data-tab="conv" type="button">
-        <svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
-          <rect x="1" y="1" width="14" height="10" fill="#000"/><rect x="2" y="2" width="12" height="8" fill="#008080"/>
-          <rect x="3" y="4" width="6" height="1" fill="#fff"/><rect x="8" y="3" width="1" height="3" fill="#fff"/>
-          <rect x="6" y="6" width="6" height="1" fill="#fff"/><rect x="6" y="5" width="1" height="3" fill="#fff"/>
-          <rect x="6" y="11" width="4" height="2" fill="#808080"/><rect x="4" y="13" width="8" height="2" fill="#C0C0C0"/>
-        </svg>
-        <span>转换器</span>
-      </button>
-      <button class="icon" data-tab="cp" type="button">
-        <svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
-          <rect x="1" y="2" width="14" height="12" fill="#000"/><rect x="2" y="3" width="12" height="10" fill="#fff"/>
-          <rect x="2" y="3" width="12" height="2" fill="#000080"/><rect x="2" y="7" width="12" height="1" fill="#808080"/>
-          <rect x="2" y="10" width="12" height="1" fill="#808080"/><rect x="7" y="5" width="1" height="8" fill="#808080"/>
-        </svg>
-        <span>码表</span>
-      </button>
-      <button class="icon" data-tab="pwd" type="button">
-        <svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
-          <rect x="4" y="1" width="8" height="1" fill="#000"/><rect x="3" y="2" width="1" height="5" fill="#000"/>
-          <rect x="12" y="2" width="1" height="5" fill="#000"/><rect x="2" y="6" width="12" height="9" fill="#000"/>
-          <rect x="3" y="7" width="10" height="7" fill="#FFC000"/><rect x="7" y="9" width="2" height="3" fill="#000"/>
-        </svg>
-        <span>密码</span>
-      </button>
-      <button class="icon" data-tab="enc" type="button">
-        <svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
-          <rect x="2" y="1" width="11" height="14" fill="#000"/><rect x="3" y="2" width="9" height="12" fill="#fff"/>
-          <rect x="4" y="4" width="2" height="2" fill="#000080"/><rect x="7" y="4" width="2" height="2" fill="#000080"/>
-          <rect x="4" y="8" width="2" height="2" fill="#000080"/><rect x="7" y="8" width="2" height="2" fill="#008080"/>
-          <rect x="4" y="11" width="5" height="1" fill="#808080"/>
-        </svg>
-        <span>编码</span>
-      </button>
-      <button class="icon" data-tab="about" type="button">
-        <svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
-          <rect x="3" y="1" width="10" height="14" fill="#000080"/><rect x="1" y="3" width="14" height="10" fill="#000080"/>
-          <rect x="2" y="2" width="12" height="12" fill="#000080"/><rect x="7" y="4" width="2" height="2" fill="#fff"/>
-          <rect x="7" y="7" width="2" height="5" fill="#fff"/>
-        </svg>
-        <span>关于</span>
-      </button>
-      <button class="icon" data-act="clear" type="button">
-        <svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
-          <rect x="3" y="2" width="10" height="2" fill="#808080"/><rect x="4" y="4" width="8" height="11" fill="#000"/>
-          <rect x="5" y="5" width="6" height="9" fill="#DFDFDF"/><rect x="6" y="6" width="1" height="7" fill="#808080"/>
-          <rect x="9" y="6" width="1" height="7" fill="#808080"/>
-        </svg>
-        <span>清空</span>
-      </button>
-    </div>
-
-    <!-- ===== 主窗口 ===== -->
     <div id="work">
       <div class="window is-active" id="win">
         <div class="titlebar">
@@ -104,178 +36,130 @@
           </span>
         </div>
 
-        <div class="menubar">
-          <div class="menu">
-            <button type="button">文件(F)</button>
-            <ul>
-              <li data-act="dl">下载结果 (.bin)</li>
-              <li data-act="clear">清空全部输入</li>
-              <li class="sep"></li>
-              <li data-act="close">关机…</li>
-            </ul>
-          </div>
-          <div class="menu">
-            <button type="button">编辑(E)</button>
-            <ul>
-              <li data-act="copy-main">复制转换结果</li>
-              <li data-act="swap">交换左右两栏</li>
-              <li data-act="sel-all">全选当前输入</li>
-            </ul>
-          </div>
-          <div class="menu">
-            <button type="button">查看(V)</button>
-            <ul>
-              <li data-tab="moji">乱码还原</li>
-              <li data-tab="conv">编码转换</li>
-              <li data-tab="cp">码点查询</li>
-              <li data-tab="pwd">密码工具</li>
-              <li data-tab="enc">常用编码</li>
-              <li data-tab="about">关于</li>
-            </ul>
-          </div>
-          <div class="menu">
-            <button type="button">帮助(H)</button>
-            <ul>
-              <li data-tab="about">关于本程序</li>
-              <li data-act="tip">使用提示</li>
-            </ul>
-          </div>
-        </div>
-
         <div class="tabs" role="tablist">
           <button class="tab is-on" type="button" data-tab="moji" role="tab">乱码还原</button>
           <button class="tab" type="button" data-tab="conv" role="tab">编码转换</button>
-          <button class="tab" type="button" data-tab="cp" role="tab">码点查询</button>
-          <button class="tab" type="button" data-tab="pwd" role="tab">密码工具</button>
-          <button class="tab" type="button" data-tab="enc" role="tab">常用编码</button>
+          <button class="tab" type="button" data-tab="cp" role="tab">码点</button>
+          <button class="tab" type="button" data-tab="pwd" role="tab">密码</button>
+          <button class="tab" type="button" data-tab="enc" role="tab">编码</button>
           <button class="tab" type="button" data-tab="about" role="tab">关于</button>
         </div>
 
         <div class="panel">
 
-          <!-- ===== 面板 0：乱码还原 ===== -->
+          <!-- 乱码还原 -->
           <div class="pane is-on" data-pane="moji">
             <fieldset>
               <legend>同一串字节，两种看法</legend>
               <div class="row">
-                <label for="mj-real">字节本来是</label>
+                <label for="mj-real">本来是</label>
                 <select class="field grow" id="mj-real"></select>
                 <label for="mj-wrong">却被当成</label>
                 <select class="field grow" id="mj-wrong"></select>
+                <select class="field" id="mj-preset" aria-label="常见组合">
+                  <option value="">常见组合…</option>
+                  <option value="utf-8|gbk">UTF-8 当成 GBK</option>
+                  <option value="gbk|utf-8">GBK 当成 UTF-8</option>
+                  <option value="utf-8|windows-1252">UTF-8 当成 西欧</option>
+                  <option value="utf-8|iso-8859-1">UTF-8 当成 Latin-1</option>
+                  <option value="gbk|big5">GBK 当成 Big5</option>
+                </select>
+              </div>
+              <div class="cols">
+                <div>
+                  <div class="row"><label class="cap" for="mj-bad">乱码</label></div>
+                  <textarea class="field big" id="mj-bad" rows="6" placeholder="把看到的乱码粘进来"></textarea>
+                </div>
+                <div>
+                  <div class="row"><label class="cap" for="mj-good">正常文字</label></div>
+                  <textarea class="field big" id="mj-good" rows="6" placeholder="或者在这里输入正常文字"></textarea>
+                </div>
               </div>
               <div class="row">
-                <span class="hint">常见组合：</span>
-                <button class="btn" type="button" data-mj="utf-8|gbk">UTF-8 当成 GBK</button>
-                <button class="btn" type="button" data-mj="gbk|utf-8">GBK 当成 UTF-8</button>
-                <button class="btn" type="button" data-mj="utf-8|windows-1252">UTF-8 当成 西欧</button>
-                <button class="btn" type="button" data-mj="utf-8|iso-8859-1">UTF-8 当成 Latin-1</button>
-                <button class="btn" type="button" data-mj="gbk|big5">GBK 当成 Big5</button>
-              </div>
-            </fieldset>
-            <div class="cols">
-              <fieldset>
-                <legend>乱码（被看错的那一版）</legend>
-                <textarea class="field" id="mj-bad" rows="5" placeholder="把看到的乱码粘进来，例如：浣犲ソ锛屼笘鐣岋紒"></textarea>
-                <div class="row">
-                  <button class="btn is-def" type="button" data-do="mj-fix">乱码 → 正常文字</button>
-                  <button class="btn" type="button" data-copy="mj-bad">复制</button>
-                  <button class="btn" type="button" data-mj-demo="bad">示例</button>
-                </div>
-              </fieldset>
-              <fieldset>
-                <legend>正常文字</legend>
-                <textarea class="field" id="mj-good" rows="5" placeholder="或者在这里输入正常文字"></textarea>
-                <div class="row">
-                  <button class="btn is-def" type="button" data-do="mj-break">正常文字 → 乱码</button>
-                  <button class="btn" type="button" data-copy="mj-good">复制</button>
-                  <button class="btn" type="button" data-mj-demo="uni">示例：中文 ABC 🦄</button>
-                </div>
-              </fieldset>
-            </div>
-            <fieldset>
-              <legend>中间的字节（始终不变）</legend>
-              <textarea class="field mono" id="mj-bytes" rows="3" placeholder="十六进制，例如：E4 BD A0 E5 A5 BD"></textarea>
-              <div class="row">
-                <button class="btn" type="button" data-do="mj-bytes">用字节重算两边</button>
-                <button class="btn" type="button" data-copy="mj-bytes">复制字节</button>
-                <button class="btn" type="button" data-mj-demo="kunkun">示例：锟斤拷</button>
+                <label class="cap" for="mj-bytes">字节</label>
+                <textarea class="field mono grow" id="mj-bytes" rows="2" placeholder="十六进制，例如 E4 BD A0 E5 A5 BD"></textarea>
               </div>
               <p class="hint" id="mj-info">（空）</p>
+              <div class="row">
+                <span class="hint" style="margin:0">试试：</span>
+                <button class="btn sm" type="button" data-mj-demo="bad">乱码示例</button>
+                <button class="btn sm" type="button" data-mj-demo="uni">中文 ABC 🦄</button>
+                <button class="btn sm" type="button" data-mj-demo="kunkun">锟斤拷</button>
+                <span class="grow"></span>
+                <button class="btn sm" type="button" data-copy="mj-good">复制正常文字</button>
+                <button class="btn sm" type="button" data-copy="mj-bad">复制乱码</button>
+                <button class="btn sm" type="button" data-copy="mj-bytes">复制字节</button>
+              </div>
             </fieldset>
-            <p class="hint">原理：乱码不是数据坏了，而是同一串字节被用错了编码去读。把乱码按"却被当成"的编码写回字节，再按"字节本来是"的编码读出来，就还原了；反过来也能把正常文字变成那种乱码。字节一个都没变。</p>
+            <p class="hint">乱码不是数据坏了，只是这串字节被用错了编码去读。三栏任意改一处，另外两栏自动跟着变。</p>
           </div>
 
-          <!-- ===== 面板 1：编码转换 ===== -->
+          <!-- 编码转换 -->
           <div class="pane" data-pane="conv">
             <div class="cols">
               <fieldset>
-                <legend>文本 → 字节</legend>
-                <textarea class="field" id="t2b-in" rows="5" placeholder="在这里输入文字，例如：中文 ABC 你好，世界"></textarea>
+                <legend>文字 → 字节</legend>
+                <textarea class="field" id="t2b-in" rows="4" placeholder="输入文字，例如：中文 ABC"></textarea>
                 <div class="row">
-                  <label for="t2b-enc">目标编码</label>
+                  <label for="t2b-enc">编码</label>
                   <select class="field grow" id="t2b-enc"></select>
-                </div>
-                <div class="row">
-                  <label for="t2b-bad">无法转换时</label>
-                  <select class="field" id="t2b-bad">
-                    <option value="q">用 ? (0x3F) 代替</option>
-                    <option value="skip">直接跳过</option>
-                    <option value="stop">中止并提示</option>
-                  </select>
-                  <label for="t2b-fmt">输出格式</label>
-                  <select class="field" id="t2b-fmt">
+                  <select class="field" id="t2b-fmt" aria-label="输出格式">
                     <option value="hex">十六进制</option>
-                    <option value="xnn">\xNN 转义</option>
+                    <option value="xnn">\xNN</option>
                     <option value="0x">0xNN</option>
                     <option value="dec">十进制</option>
                     <option value="bin">二进制</option>
                   </select>
                 </div>
-                <div class="row">
-                  <button class="btn is-def" type="button" data-do="t2b">转换</button>
-                  <button class="btn" type="button" data-copy="t2b-out">复制</button>
-                  <button class="btn" type="button" data-do="dl">下载 .bin</button>
-                  <button class="btn" type="button" data-do="to-right">填入右侧 →</button>
-                </div>
-                <textarea class="field mono" id="t2b-out" rows="4" readonly placeholder="转换结果会出现在这里"></textarea>
+                <textarea class="field mono" id="t2b-out" rows="3" readonly placeholder="字节会出现在这里"></textarea>
                 <p class="hint" id="t2b-info">（空）</p>
+                <div class="row">
+                  <button class="btn sm" type="button" data-copy="t2b-out">复制</button>
+                  <button class="btn sm" type="button" data-do="dl">下载 .bin</button>
+                </div>
+                <details class="more">
+                  <summary>更多选项</summary>
+                  <div class="in">
+                    <div class="row">
+                      <label for="t2b-bad">无法转换的字符</label>
+                      <select class="field" id="t2b-bad">
+                        <option value="q">用 ? 代替</option>
+                        <option value="skip">跳过</option>
+                        <option value="stop">中止并提示</option>
+                      </select>
+                    </div>
+                  </div>
+                </details>
               </fieldset>
 
               <fieldset>
-                <legend>字节 → 文本</legend>
-                <textarea class="field mono" id="b2t-in" rows="5" placeholder="D6 D0 CE C4　或　\xD6\xD0\xCE\xC4　或　0xD6 0xD0"></textarea>
+                <legend>字节 → 文字</legend>
+                <textarea class="field mono" id="b2t-in" rows="4" placeholder="D6 D0 CE C4　或　\xD6\xD0\xCE\xC4"></textarea>
                 <div class="row">
-                  <label for="b2t-enc">源编码</label>
+                  <label for="b2t-enc">编码</label>
                   <select class="field grow" id="b2t-enc"></select>
-                </div>
-                <div class="row">
-                  <label for="b2t-fmt">输入格式</label>
-                  <select class="field" id="b2t-fmt">
+                  <select class="field" id="b2t-fmt" aria-label="输入格式">
                     <option value="hex">十六进制</option>
                     <option value="dec">十进制</option>
                   </select>
-                  <span class="hint">可混用空格、逗号、0x、\x</span>
                 </div>
-                <div class="row">
-                  <button class="btn is-def" type="button" data-do="b2t">转换</button>
-                  <button class="btn" type="button" data-copy="b2t-out">复制</button>
-                  <button class="btn" type="button" data-do="to-left">← 填入左侧</button>
-                </div>
-                <textarea class="field" id="b2t-out" rows="4" readonly placeholder="解码结果会出现在这里"></textarea>
+                <textarea class="field" id="b2t-out" rows="3" readonly placeholder="文字会出现在这里"></textarea>
                 <p class="hint" id="b2t-info">（空）</p>
+                <div class="row">
+                  <button class="btn sm" type="button" data-copy="b2t-out">复制</button>
+                </div>
               </fieldset>
             </div>
-            <p class="hint">提示：输入时自动转换。GBK / GB18030 / Big5 等码表在你的浏览器本地生成，不会上传任何内容。</p>
+            <p class="hint">输入即自动转换。码表在你的浏览器本地生成，不上传任何内容。</p>
           </div>
 
-          <!-- ===== 面板 2：码点查询 ===== -->
+          <!-- 码点查询 -->
           <div class="pane" data-pane="cp">
             <fieldset>
-              <legend>字符 / 码点查询</legend>
+              <legend>查一个字符在各种编码里的字节</legend>
               <div class="row">
                 <input class="field grow" id="cp-in" type="text" placeholder="输入文字，或 U+4E2D / 0x4E2D / 20013">
-                <button class="btn is-def" type="button" data-do="cp">查询</button>
-                <button class="btn" type="button" data-do="cp-sample">示例</button>
+                <button class="btn sm is-def" type="button" data-do="cp">查询</button>
               </div>
               <p class="hint" id="cp-info">最多显示前 64 个字符；“—”表示该编码无法表示这个字符。</p>
               <div class="tblwrap">
@@ -289,11 +173,11 @@
             </fieldset>
           </div>
 
-          <!-- ===== 面板 3：密码工具 ===== -->
+          <!-- 密码工具 -->
           <div class="pane" data-pane="pwd">
             <div class="cols">
               <fieldset>
-                <legend>密码生成器</legend>
+                <legend>密码生成</legend>
                 <div class="row">
                   <label for="pw-len">长度</label>
                   <input class="field mono" id="pw-len" type="number" min="4" max="64" value="16" style="width:64px">
@@ -301,154 +185,138 @@
                   <label><input type="checkbox" id="pw-low" checked>小写</label>
                   <label><input type="checkbox" id="pw-num" checked>数字</label>
                   <label><input type="checkbox" id="pw-sym" checked>符号</label>
-                  <label><input type="checkbox" id="pw-amb">排除易混字符</label>
                 </div>
                 <div class="row">
-                  <button class="btn is-def" type="button" data-do="pw">生成</button>
-                  <button class="btn" type="button" data-copy="pw-out">复制</button>
+                  <input class="field mono grow" id="pw-out" type="text" readonly placeholder="点“生成”">
+                  <button class="btn sm is-def" type="button" data-do="pw">生成</button>
+                  <button class="btn sm" type="button" data-copy="pw-out">复制</button>
                 </div>
-                <input class="field mono" id="pw-out" type="text" readonly placeholder="点“生成”">
                 <div class="row"><div class="pbar grow"><i id="pw-bar"></i></div><span class="mono" id="pw-ent">0 bit</span></div>
-                <p class="hint" id="pw-info">使用浏览器随机数生成，不联网。</p>
+                <p class="hint" id="pw-info">浏览器本地随机数生成，不联网。</p>
+                <details class="more">
+                  <summary>更多选项</summary>
+                  <div class="in">
+                    <div class="row"><label><input type="checkbox" id="pw-amb">排除易混字符（0 O 1 l I |）</label></div>
+                  </div>
+                </details>
               </fieldset>
 
               <fieldset>
-                <legend>哈希（MD5 / SHA-1 / SHA-256）</legend>
+                <legend>哈希 MD5 / SHA-1 / SHA-256</legend>
                 <textarea class="field" id="hash-in" rows="3" placeholder="输入要计算哈希的文字"></textarea>
                 <div class="row">
-                  <button class="btn is-def" type="button" data-do="hash">计算</button>
-                  <button class="btn" type="button" data-copy="hash-out">复制全部</button>
+                  <button class="btn sm is-def" type="button" data-do="hash">计算</button>
+                  <button class="btn sm" type="button" data-copy="hash-out">复制</button>
                 </div>
-                <textarea class="field mono" id="hash-out" rows="4" readonly placeholder="MD5 / SHA-1 / SHA-256"></textarea>
-                <p class="hint">按 UTF-8 字节计算；中文与别的工具结果一致。</p>
+                <textarea class="field mono" id="hash-out" rows="4" readonly placeholder="结果会出现在这里"></textarea>
               </fieldset>
             </div>
 
-            <div class="cols">
-              <fieldset>
-                <legend>凯撒密码 / ROT13</legend>
-                <textarea class="field" id="cae-in" rows="2" placeholder="输入英文或数字"></textarea>
-                <div class="row">
-                  <label for="cae-shift">位移</label>
-                  <select class="field" id="cae-shift"></select>
-                  <button class="btn" type="button" data-do="cae-enc">加密</button>
-                  <button class="btn" type="button" data-do="cae-dec">解密</button>
-                  <button class="btn" type="button" data-copy="cae-out">复制</button>
+            <details class="more">
+              <summary>古典密码：凯撒 / 维吉尼亚 / 摩斯</summary>
+              <div class="in">
+                <div class="cols">
+                  <fieldset>
+                    <legend>凯撒 / ROT13</legend>
+                    <textarea class="field" id="cae-in" rows="2" placeholder="输入英文或数字"></textarea>
+                    <div class="row">
+                      <label for="cae-shift">位移</label>
+                      <select class="field" id="cae-shift"></select>
+                      <button class="btn sm" type="button" data-do="cae-enc">加密</button>
+                      <button class="btn sm" type="button" data-do="cae-dec">解密</button>
+                    </div>
+                    <textarea class="field mono" id="cae-out" rows="2" readonly></textarea>
+                  </fieldset>
+                  <fieldset>
+                    <legend>维吉尼亚</legend>
+                    <textarea class="field" id="vig-in" rows="2" placeholder="输入英文"></textarea>
+                    <div class="row">
+                      <label for="vig-key">密钥</label>
+                      <input class="field mono" id="vig-key" type="text" value="KEY" style="width:110px">
+                      <button class="btn sm" type="button" data-do="vig-enc">加密</button>
+                      <button class="btn sm" type="button" data-do="vig-dec">解密</button>
+                    </div>
+                    <textarea class="field mono" id="vig-out" rows="2" readonly></textarea>
+                  </fieldset>
                 </div>
-                <textarea class="field mono" id="cae-out" rows="2" readonly></textarea>
-                <p class="hint">只移动英文字母，其余字符原样保留。ROT13 即位移 13。</p>
-              </fieldset>
-
-              <fieldset>
-                <legend>维吉尼亚密码</legend>
-                <textarea class="field" id="vig-in" rows="2" placeholder="输入英文"></textarea>
-                <div class="row">
-                  <label for="vig-key">密钥</label>
-                  <input class="field mono" id="vig-key" type="text" value="KEY" style="width:120px">
-                  <button class="btn" type="button" data-do="vig-enc">加密</button>
-                  <button class="btn" type="button" data-do="vig-dec">解密</button>
-                  <button class="btn" type="button" data-copy="vig-out">复制</button>
-                </div>
-                <textarea class="field mono" id="vig-out" rows="2" readonly></textarea>
-                <p class="hint">密钥只取字母，循环使用；比凯撒更耐暴力破解。</p>
-              </fieldset>
-            </div>
-
-            <fieldset>
-              <legend>摩斯密码</legend>
-              <div class="cols">
-                <div>
-                  <textarea class="field" id="mor-in" rows="3" placeholder="输入英文、数字或常用标点"></textarea>
+                <fieldset>
+                  <legend>摩斯密码</legend>
+                  <textarea class="field" id="mor-in" rows="2" placeholder="输入英文、数字或常用标点"></textarea>
                   <div class="row">
-                    <button class="btn is-def" type="button" data-do="mor-enc">编码</button>
-                    <button class="btn" type="button" data-do="mor-dec">解码</button>
-                    <button class="btn" type="button" data-copy="mor-out">复制</button>
-                    <button class="btn" type="button" data-do="mor-demo">示例</button>
+                    <button class="btn sm is-def" type="button" data-do="mor-enc">编码</button>
+                    <button class="btn sm" type="button" data-do="mor-dec">解码</button>
+                    <button class="btn sm" type="button" data-copy="mor-out">复制</button>
+                    <button class="btn sm" type="button" data-do="mor-demo">示例</button>
                   </div>
-                </div>
-                <div>
-                  <textarea class="field mono" id="mor-out" rows="3" readonly placeholder="字母之间用空格，单词之间用 /"></textarea>
-                  <p class="hint" id="mor-info">中文不支持；解码时用空格分隔字母、/ 分隔单词。</p>
-                </div>
+                  <textarea class="field mono" id="mor-out" rows="2" readonly placeholder="字母之间用空格，单词之间用 /"></textarea>
+                  <p class="hint" id="mor-info">中文不支持。</p>
+                </fieldset>
               </div>
-            </fieldset>
+            </details>
           </div>
 
-          <!-- ===== 面板 4：常用编码 ===== -->
+          <!-- 常用编码 -->
           <div class="pane" data-pane="enc">
             <div class="cols">
               <fieldset>
                 <legend>Base64</legend>
                 <textarea class="field" id="b64-in" rows="3" placeholder="输入文字或 Base64"></textarea>
                 <div class="row">
-                  <button class="btn is-def" type="button" data-do="b64-enc">编码</button>
-                  <button class="btn" type="button" data-do="b64-dec">解码</button>
-                  <button class="btn" type="button" data-copy="b64-out">复制</button>
+                  <button class="btn sm is-def" type="button" data-do="b64-enc">编码</button>
+                  <button class="btn sm" type="button" data-do="b64-dec">解码</button>
+                  <button class="btn sm" type="button" data-copy="b64-out">复制</button>
                 </div>
                 <textarea class="field mono" id="b64-out" rows="3" readonly></textarea>
-                <p class="hint">按 UTF-8 处理，中文不会乱码。</p>
               </fieldset>
-
               <fieldset>
-                <legend>URL 百分号编码</legend>
+                <legend>URL 编码</legend>
                 <textarea class="field" id="url-in" rows="3" placeholder="输入文字或 %E4%BD%A0%E5%A5%BD"></textarea>
                 <div class="row">
-                  <button class="btn is-def" type="button" data-do="url-enc">编码</button>
-                  <button class="btn" type="button" data-do="url-dec">解码</button>
-                  <button class="btn" type="button" data-copy="url-out">复制</button>
+                  <button class="btn sm is-def" type="button" data-do="url-enc">编码</button>
+                  <button class="btn sm" type="button" data-do="url-dec">解码</button>
+                  <button class="btn sm" type="button" data-copy="url-out">复制</button>
                 </div>
                 <textarea class="field mono" id="url-out" rows="3" readonly></textarea>
-                <p class="hint">编码保留 - _ . ! ~ * ' ( ) 这些安全字符。</p>
               </fieldset>
             </div>
-
-            <fieldset>
-              <legend>进制转换</legend>
-              <div class="row">
-                <input class="field mono grow" id="base-in" type="text" placeholder="例如 255、0xFF、11111111">
-                <label for="base-src">源进制</label>
-                <select class="field" id="base-src">
-                  <option value="auto">自动</option>
-                  <option value="16">十六进制</option>
-                  <option value="10">十进制</option>
-                  <option value="8">八进制</option>
-                  <option value="2">二进制</option>
-                </select>
-                <button class="btn is-def" type="button" data-do="base">转换</button>
+            <details class="more">
+              <summary>进制转换</summary>
+              <div class="in">
+                <div class="row">
+                  <input class="field mono grow" id="base-in" type="text" placeholder="例如 255、0xFF、11111111">
+                  <select class="field" id="base-src" aria-label="源进制">
+                    <option value="auto">自动</option>
+                    <option value="16">十六进制</option>
+                    <option value="10">十进制</option>
+                    <option value="8">八进制</option>
+                    <option value="2">二进制</option>
+                  </select>
+                  <button class="btn sm is-def" type="button" data-do="base">转换</button>
+                </div>
+                <div class="tblwrap" style="max-height:none"><table><tbody id="base-body"></tbody></table></div>
+                <p class="hint" id="base-info">支持任意大的整数。</p>
               </div>
-              <div class="tblwrap" style="max-height:none">
-                <table>
-                  <tbody id="base-body"></tbody>
-                </table>
-              </div>
-              <p class="hint" id="base-info">支持任意大的整数；“自动”按 0x / 0b / 0o 前缀判断，否则按十进制。</p>
-            </fieldset>
+            </details>
           </div>
 
-          <!-- ===== 面板 5：关于 ===== -->
+          <!-- 关于 -->
           <div class="pane" data-pane="about">
             <fieldset>
-              <legend>关于本程序</legend>
-              <p><b>编码转换器 2000</b>　版本 2.0（Build 2000）</p>
-              <p>把 Unicode 文本转成 GBK、GB18030、GB2312、Big5、Shift_JIS、EUC-KR、UTF-8、UTF-16 等字节，也能反过来把字节还原成文字。附带码点查询、哈希、Base64、URL 编码、摩斯密码、凯撒密码、维吉尼亚密码和密码生成器。</p>
-              <p class="hint">原理：浏览器内置了这些编码的解码表，程序用它在本地逐字节反查，生成“字符 → 字节”的对照表；GB18030 的四字节编码用二分查找算出。全程不联网、不上传。</p>
+              <legend>关于</legend>
+              <p style="margin:0 0 6px"><b>编码转换器 2000</b>　版本 2.0</p>
+              <p style="margin:0">文字和字节互相转（GBK、GB18030、Big5、Shift_JIS、UTF-8 等），外加乱码还原、码点查询、哈希、Base64、摩斯密码和密码生成。全程在浏览器本地完成，不上传。</p>
+              <dl class="kv">
+                <dt>码表</dt><dd id="kv-map">未生成</dd>
+                <dt>已转换</dt><dd id="kv-conv">0 次</dd>
+                <dt>已生成密码</dt><dd id="kv-pw">0 个</dd>
+              </dl>
             </fieldset>
-            <fieldset>
-              <legend>本机支持情况</legend>
-              <div class="tblwrap" style="max-height:none">
-                <table><tbody id="sup-body"></tbody></table>
+            <details class="more">
+              <summary>本机支持的编码</summary>
+              <div class="in">
+                <div class="tblwrap" style="max-height:none"><table><tbody id="sup-body"></tbody></table></div>
               </div>
-              <p class="hint">显示为“✗”的编码说明当前浏览器不支持，相关转换会自动停用。</p>
-            </fieldset>
-            <fieldset>
-              <legend>使用提示</legend>
-              <ul style="margin:0;padding-left:18px;list-style:disc">
-                <li>左侧输入文字立即出字节，右侧输入字节立即出文字。</li>
-                <li>“填入右侧 / 填入左侧”可以把结果送到另一栏继续转换。</li>
-                <li>无法转换的字符会在结果下方列出来，可选择用 ? 代替、跳过或中止。</li>
-                <li>控制台里可以用 <span class="mono">Converter.encodeText('中文','gbk')</span> 直接调函数。</li>
-              </ul>
-            </fieldset>
+            </details>
           </div>
 
         </div>
@@ -459,48 +327,9 @@
         </div>
       </div>
     </div>
-
-    <!-- ===== 侧边小窗 ===== -->
-    <div id="side">
-      <div class="window is-active">
-        <div class="titlebar">
-          <span class="tb-text">系统信息</span>
-        </div>
-        <div class="panel" style="border:0;box-shadow:none;padding:8px;overflow:visible">
-          <dl class="kv">
-            <dt>版本</dt><dd>2.0 (Build 2000)</dd>
-            <dt>界面</dt><dd>Windows 98 风格</dd>
-            <dt>码表</dt><dd id="kv-map">未生成</dd>
-            <dt>转换</dt><dd id="kv-conv">0 次</dd>
-            <dt>密码</dt><dd id="kv-pw">0 个</dd>
-          </dl>
-        </div>
-      </div>
-      <div class="window is-active">
-        <div class="titlebar">
-          <span class="tb-text">快速示例</span>
-        </div>
-        <div class="panel" style="border:0;box-shadow:none;padding:8px;overflow:visible">
-          <div class="row" style="margin:0 0 6px">
-            <button class="btn" type="button" data-sample="中文 ABC">中文 ABC</button>
-            <button class="btn" type="button" data-sample="你好，世界！">你好，世界！</button>
-          </div>
-          <div class="row" style="margin:0 0 6px">
-            <button class="btn" type="button" data-sample="繁體中文測試">繁體中文</button>
-            <button class="btn" type="button" data-sample="こんにちは">日文</button>
-          </div>
-          <div class="row" style="margin:0">
-            <button class="btn" type="button" data-sample="안녕하세요">韩文</button>
-            <button class="btn" type="button" data-sample="😀 𠮷 龘">表情/生僻字</button>
-          </div>
-          <p class="hint" style="margin:8px 0 0">点一下填进左侧输入框，并自动选好对应编码。</p>
-        </div>
-      </div>
-    </div>
-
   </div>
 
-  <!-- ===== 任务栏 ===== -->
+  <!-- 任务栏 -->
   <div id="taskbar">
     <button class="btn" id="startbtn" type="button"><span class="flag" aria-hidden="true"></span>开始</button>
     <div id="tasks">
@@ -517,7 +346,8 @@
         <li data-tab="pwd">密码工具</li>
         <li data-tab="enc">常用编码</li>
         <li class="sep"></li>
-        <li data-tab="about">关于本程序</li>
+        <li data-act="clear">清空全部输入</li>
+        <li data-tab="about">关于</li>
         <li class="sep"></li>
         <li data-act="close">关机…</li>
       </ul>
@@ -530,8 +360,25 @@
   <h2>现在可以安全地关闭计算机了。</h2>
   <p>（点击任意处返回）</p>
 </div>
-
-
 <script src="app.js"></script>
+<script>
+(function () {
+  var real = document.getElementById('mj-real'), wrong = document.getElementById('mj-wrong'), pre = document.getElementById('mj-preset');
+  if (!real || !wrong || !pre) return;
+  var sync = function () {
+    var v = real.value + '|' + wrong.value;
+    pre.value = pre.querySelector('option[value="' + v + '"]') ? v : '';
+  };
+  pre.addEventListener('change', function () {
+    var v = pre.value;
+    if (!v) return;
+    var p = v.split('|');
+    real.value = p[0]; wrong.value = p[1];
+    real.dispatchEvent(new Event('change'));
+  });
+  real.addEventListener('change', sync);
+  wrong.addEventListener('change', sync);
+})();
+</script>
 </body>
 </html>
