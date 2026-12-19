@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap">
 <link rel="stylesheet" href="style.css">
+
 <noscript><style>.pane{display:block}.panel{overflow:visible}#screen{height:auto}</style></noscript>
 </head>
 <body>
@@ -25,7 +26,17 @@
 
     <!-- 桌面图标 -->
     <div id="icons">
-      <button class="icon is-sel" data-tab="conv" type="button">
+      <button class="icon is-sel" data-tab="moji" type="button">
+        <svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="1" y="2" width="14" height="12" fill="#000"/><rect x="2" y="3" width="12" height="10" fill="#fff"/>
+          <rect x="3" y="5" width="2" height="2" fill="#000080"/><rect x="6" y="5" width="2" height="2" fill="#008080"/>
+          <rect x="9" y="5" width="2" height="2" fill="#000080"/><rect x="12" y="5" width="1" height="2" fill="#808080"/>
+          <rect x="3" y="8" width="10" height="1" fill="#808080"/>
+          <rect x="3" y="10" width="7" height="1" fill="#808080"/>
+        </svg>
+        <span>乱码还原</span>
+      </button>
+      <button class="icon" data-tab="conv" type="button">
         <svg viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
           <rect x="1" y="1" width="14" height="10" fill="#000"/><rect x="2" y="2" width="12" height="8" fill="#008080"/>
           <rect x="3" y="4" width="6" height="1" fill="#fff"/><rect x="8" y="3" width="1" height="3" fill="#fff"/>
@@ -114,6 +125,7 @@
           <div class="menu">
             <button type="button">查看(V)</button>
             <ul>
+              <li data-tab="moji">乱码还原</li>
               <li data-tab="conv">编码转换</li>
               <li data-tab="cp">码点查询</li>
               <li data-tab="pwd">密码工具</li>
@@ -131,7 +143,8 @@
         </div>
 
         <div class="tabs" role="tablist">
-          <button class="tab is-on" type="button" data-tab="conv" role="tab">编码转换</button>
+          <button class="tab is-on" type="button" data-tab="moji" role="tab">乱码还原</button>
+          <button class="tab" type="button" data-tab="conv" role="tab">编码转换</button>
           <button class="tab" type="button" data-tab="cp" role="tab">码点查询</button>
           <button class="tab" type="button" data-tab="pwd" role="tab">密码工具</button>
           <button class="tab" type="button" data-tab="enc" role="tab">常用编码</button>
@@ -140,8 +153,60 @@
 
         <div class="panel">
 
+          <!-- ===== 面板 0：乱码还原 ===== -->
+          <div class="pane is-on" data-pane="moji">
+            <fieldset>
+              <legend>同一串字节，两种看法</legend>
+              <div class="row">
+                <label for="mj-real">字节本来是</label>
+                <select class="field grow" id="mj-real"></select>
+                <label for="mj-wrong">却被当成</label>
+                <select class="field grow" id="mj-wrong"></select>
+              </div>
+              <div class="row">
+                <span class="hint">常见组合：</span>
+                <button class="btn" type="button" data-mj="utf-8|gbk">UTF-8 当成 GBK</button>
+                <button class="btn" type="button" data-mj="gbk|utf-8">GBK 当成 UTF-8</button>
+                <button class="btn" type="button" data-mj="utf-8|windows-1252">UTF-8 当成 西欧</button>
+                <button class="btn" type="button" data-mj="utf-8|iso-8859-1">UTF-8 当成 Latin-1</button>
+                <button class="btn" type="button" data-mj="gbk|big5">GBK 当成 Big5</button>
+              </div>
+            </fieldset>
+            <div class="cols">
+              <fieldset>
+                <legend>乱码（被看错的那一版）</legend>
+                <textarea class="field" id="mj-bad" rows="5" placeholder="把看到的乱码粘进来，例如：浣乱码粘进来，例如：浣犲ソ锛屼笘鐣岋紒"></textarea>
+                <div class="row">
+                  <button class="btn is-def" type="button" data-do="mj-fix">乱码 → 正常文字</button>
+                  <button class="btn" type="button" data-copy="mj-bad">复制</button>
+                  <button class="btn" type="button" data-mj-demo="bad">示例</button>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>正常文字</legend>
+                <textarea class="field" id="mj-good" rows="5" placeholder="或者在这里输入正常文字"></textarea>
+                <div class="row">
+                  <button class="btn is-def" type="button" data-do="mj-break">正常文字 → 乱码</button>
+                  <button class="btn" type="button" data-copy="mj-good">复制</button>
+                  <button class="btn" type="button" data-mj-demo="uni">示例：中文 ABC 🦄</button>
+                </div>
+              </fieldset>
+            </div>
+            <fieldset>
+              <legend>中间的字节（始终不变）</legend>
+              <textarea class="field mono" id="mj-bytes" rows="3" placeholder="十六进制，例如：E4 BD A0 E5 A5 BD"></textarea>
+              <div class="row">
+                <button class="btn" type="button" data-do="mj-bytes">用字节重算两边</button>
+                <button class="btn" type="button" data-copy="mj-bytes">复制字节</button>
+                <button class="btn" type="button" data-mj-demo="kunkun">示例：锟斤拷</button>
+              </div>
+              <p class="hint" id="mj-info">（空）</p>
+            </fieldset>
+            <p class="hint">原理：乱码不是数据坏了，而是同一串字节被用错了编码去读。把乱码按"却被当成"的编码写回字节，再按"字节本来是"的编码读出来，就还原了；反过来也能把正常文字变成那种乱码。字节一个都没变。</p>
+          </div>
+
           <!-- ===== 面板 1：编码转换 ===== -->
-          <div class="pane is-on" data-pane="conv">
+          <div class="pane" data-pane="conv">
             <div class="cols">
               <fieldset>
                 <legend>文本 → 字节</legend>
@@ -446,6 +511,7 @@
     <div id="startmenu">
       <div class="sm-banner">CONVERTER 2000</div>
       <ul class="sm-list">
+        <li data-tab="moji">乱码还原</li>
         <li data-tab="conv">编码转换</li>
         <li data-tab="cp">码点查询</li>
         <li data-tab="pwd">密码工具</li>
@@ -464,6 +530,7 @@
   <h2>现在可以安全地关闭计算机了。</h2>
   <p>（点击任意处返回）</p>
 </div>
+
 
 <script src="app.js"></script>
 </body>
