@@ -877,7 +877,7 @@
       var dk = mjDemo.dataset.mjDemo;
       $('#mj-real').value = 'utf-8';
       $('#mj-wrong').value = 'gbk';
-      if (dk === 'bad') { $('#mj-bad').value = '浣'浣犲ソ锛屼笘鐣岋紒'; mjFix(); }
+      if (dk === 'bad') { $('#mj-bad').value = '浣犲ソ锛屼笘鐣岋紒'; mjFix(); }
       else if (dk === 'uni') { $('#mj-good').value = '中文 ABC 🦄'; mjBreak(); }
       else if (dk === 'kunkun') { $('#mj-bad').value = '锟斤拷'; mjFix(); }
       return;
